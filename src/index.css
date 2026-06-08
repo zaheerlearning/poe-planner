@@ -1199,3 +1199,42 @@ select {
 .status-tag.approved { color: var(--safe); }
 .status-tag.pending { color: var(--warn); }
 .status-tag.blocked { color: var(--danger); }
+
+/* ── Login gate + splash ──────────────────────────────────────────────────── */
+.gate-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 18px 0;
+}
+.gate-brand .brand-logo { width: 40px; height: 40px; flex: none; }
+.gate-brand h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+.gate-brand .sub {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.splash {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--bg);
+}
+.splash .brand-logo { width: 56px; height: 56px; opacity: 0.9; }
+.splash-text {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-faint);
+  letter-spacing: 0.1em;
+}

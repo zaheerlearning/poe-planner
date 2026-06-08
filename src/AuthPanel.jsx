@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { auth } from './lib/data.js';
 import { isConfigured } from './lib/supabase.js';
+import { BrandLogo } from './Icons.jsx';
 
-export default function AuthPanel({ onClose }) {
+export default function AuthPanel({ onClose, gate = false }) {
   const [mode, setMode] = useState('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -58,11 +59,20 @@ export default function AuthPanel({ onClose }) {
   };
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
+    <div className="modal-overlay" onClick={gate ? undefined : onClose}>
       <div className="modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
+        {gate && (
+          <div className="gate-brand">
+            <BrandLogo className="brand-logo" />
+            <div>
+              <h1>PoE Power Budget Planner</h1>
+              <div className="sub">Sign in to continue</div>
+            </div>
+          </div>
+        )}
         <div className="modal-head">
           <h2>{isRegister ? 'Create account' : 'Sign in'}</h2>
-          <button className="btn-remove" onClick={onClose} aria-label="Close">×</button>
+          {!gate && <button className="btn-remove" onClick={onClose} aria-label="Close">×</button>}
         </div>
 
         <div className="modal-body">

@@ -8,7 +8,7 @@ export default function PendingScreen({ profile, onSignOut }) {
         <p>
           {blocked
             ? 'Your account has been blocked. Please contact the administrator if you think this is a mistake.'
-            : 'Your account was created successfully. An administrator needs to approve it before you can save and version plans. You can keep using the planner in the meantime — it works without an account.'}
+            : 'Your account was created and is waiting for administrator approval. You’ll have full access as soon as you’re approved — please check back shortly.'}
         </p>
         <p className="pending-email">{profile?.email}</p>
         <button className="btn-primary" onClick={onSignOut}>Sign out</button>

@@ -71,7 +71,7 @@ export default function App() {
 
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
-  const [authOpen, setAuthOpen] = useState(false);
+  const [authLoading, setAuthLoading] = useState(true);
   const [plansOpen, setPlansOpen] = useState(false);
   const [adminOpen, setAdminOpen] = useState(false);
   const [currentPlan, setCurrentPlan] = useState(null);
@@ -96,8 +96,9 @@ export default function App() {
         setPlansOpen(false);
         setAdminOpen(false);
       }
+      if (active) setAuthLoading(false);
     };
-    auth.getSession().then(({ data }) => apply(data.session)).catch(() => {});
+    auth.getSession().then(({ data }) => apply(data.session)).catch(() => active && setAuthLoading(false));
     const sub = auth.onChange(apply);
     return () => {
       active = false;
@@ -227,7 +228,18 @@ export default function App() {
 
   const fillPct = Math.min(result.utilization, 100);
 
-  if (user && profile?.status === 'blocked') {
+  if (authLoading) {
+    return (
+      <div className="splash">
+        <BrandLogo className="brand-logo" />
+        <div className="splash-text">Loading…</div>
+      </div>
+    );
+  }
+  if (!user) {
+    return <AuthPanel gate onClose={() => {}} />;
+  }
+  if (!approved) {
     return <PendingScreen profile={profile} onSignOut={signOut} />;
   }
 
@@ -243,29 +255,16 @@ export default function App() {
             </div>
           </div>
           <div className="topbar-actions">
-            {user ? (
-              approved ? (
-                <>
-                  <button className="action-btn" onClick={() => setPlansOpen(true)}>
-                    ⤓ Plans{currentPlan ? ` · ${currentPlan.name} v${currentPlan.versionNo}` : ''}
-                  </button>
-                  {isAdmin && (
-                    <button className="action-btn" onClick={() => setAdminOpen(true)}>★ Admin</button>
-                  )}
-                  <span className="user-chip" title={profile?.email}>
-                    {profile?.display_name || profile?.email}
-                  </span>
-                  <button className="action-btn" onClick={signOut} aria-label="Sign out">Sign out</button>
-                </>
-              ) : (
-                <>
-                  <span className="user-chip pending" title="Awaiting admin approval">⏳ Pending approval</span>
-                  <button className="action-btn" onClick={signOut} aria-label="Sign out">Sign out</button>
-                </>
-              )
-            ) : (
-              <button className="action-btn" onClick={() => setAuthOpen(true)}>⮞ Sign in</button>
+            <button className="action-btn" onClick={() => setPlansOpen(true)}>
+              ⤓ Plans{currentPlan ? ` · ${currentPlan.name} v${currentPlan.versionNo}` : ''}
+            </button>
+            {isAdmin && (
+              <button className="action-btn" onClick={() => setAdminOpen(true)}>★ Admin</button>
             )}
+            <span className="user-chip" title={profile?.email}>
+              {profile?.display_name || profile?.email}
+            </span>
+            <button className="action-btn" onClick={signOut} aria-label="Sign out">Sign out</button>
             <button className="action-btn" onClick={exportConfig} aria-label="Export plan as JSON">
               ↧ Export
             </button>
@@ -387,7 +386,6 @@ export default function App() {
         </footer>
       </div>
 
-      {authOpen && <AuthPanel onClose={() => setAuthOpen(false)} />}
       {plansOpen && approved && (
         <PlansPanel
           onClose={() => setPlansOpen(false)}
