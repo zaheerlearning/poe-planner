@@ -12,6 +12,7 @@ import AuthPanel from './AuthPanel.jsx';
 import PlansPanel from './PlansPanel.jsx';
 import AdminPanel from './AdminPanel.jsx';
 import PendingScreen from './PendingScreen.jsx';
+import Diagnostics from './Diagnostics.jsx';
 import { auth, getProfile } from './lib/data.js';
 
 const APP_VERSION = '1.0.0';
@@ -64,6 +65,7 @@ const toneFill = {
 
 export default function App() {
   const [theme, setTheme] = useState('dark');
+  const [tab, setTab] = useState('planner');
   const [budget, setBudget] = useState(150);
   const [rows, setRows] = useState(initialRows);
   const [energyCfg, setEnergyCfg] = useState({ ...ENERGY_DEFAULTS });
@@ -298,6 +300,12 @@ export default function App() {
           </div>
         </header>
 
+        <nav className="tabs">
+          <button className={`tab ${tab === 'planner' ? 'active' : ''}`} onClick={() => setTab('planner')}>Planner</button>
+          <button className={`tab ${tab === 'diagnostics' ? 'active' : ''}`} onClick={() => setTab('diagnostics')}>Diagnostics</button>
+        </nav>
+
+        {tab === 'diagnostics' ? <Diagnostics /> : (
         <div className="layout">
           <div>
             <section className="panel">
@@ -380,6 +388,7 @@ export default function App() {
             <SummaryPanel result={result} fillPct={fillPct} energy={energy} />
           </aside>
         </div>
+        )}
 
         <footer className="footer">
           Estimates only &middot; verify against device datasheets &amp; switch specifications &middot; v{APP_VERSION}

@@ -1238,3 +1238,72 @@ select {
   color: var(--text-faint);
   letter-spacing: 0.1em;
 }
+
+/* ── Tabs ─────────────────────────────────────────────────────────────────── */
+.tabs { display: flex; gap: 6px; margin: 4px 0 18px; }
+.tab {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--signal); border-color: var(--signal); background: color-mix(in srgb, var(--signal) 8%, transparent); }
+
+/* ── Diagnostics ──────────────────────────────────────────────────────────── */
+.diag { display: flex; flex-direction: column; gap: 16px; }
+.diag-chips { display: flex; gap: 10px; flex-wrap: wrap; }
+.chip-status {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-dim);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 999px; padding: 5px 12px;
+}
+.chip-status .dot { width: 8px; height: 8px; border-radius: 50%; }
+.diag-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 720px) { .diag-grid { grid-template-columns: 1fr; } }
+
+.badge-est, .badge-meas, .badge-locked {
+  font-family: var(--font-mono); font-size: 0.62rem; text-transform: uppercase;
+  letter-spacing: 0.08em; padding: 2px 8px; border-radius: 999px;
+}
+.badge-est { color: var(--text-faint); border: 1px solid var(--border); }
+.badge-meas { color: var(--safe); border: 1px solid color-mix(in srgb, var(--safe) 40%, transparent); }
+.badge-locked { color: var(--text-faint); border: 1px dashed var(--border); }
+
+.diag-kv { display: flex; flex-direction: column; gap: 8px; }
+.diag-kv > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.diag-kv span { color: var(--text-dim); font-size: 0.82rem; }
+.diag-kv strong { font-family: var(--font-mono); font-size: 0.9rem; }
+
+.diag-gauges { display: flex; justify-content: center; gap: 28px; padding: 6px 0 12px; }
+.diag-gauge { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.diag-gauge-val { font-family: var(--font-display); font-size: 1rem; fill: var(--text); font-weight: 600; }
+.diag-gauge-unit { font-family: var(--font-mono); font-size: 0.5rem; fill: var(--text-faint); letter-spacing: .06em; }
+.diag-gauge-label { font-size: 0.74rem; color: var(--text-dim); }
+.diag-latline { text-align: center; font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-faint); margin-bottom: 10px; }
+
+.diag-latgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.diag-latgrid > div { display: flex; flex-direction: column; gap: 3px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; }
+.diag-latgrid .lab { font-family: var(--font-mono); font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-faint); }
+.diag-latgrid strong { font-family: var(--font-mono); font-size: 1rem; }
+
+.agent-locked p { color: var(--text-dim); line-height: 1.6; font-size: 0.88rem; }
+.agent-cmd { background: var(--surface-3); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--signal); overflow-x: auto; }
+.agent-grid { display: flex; flex-direction: column; gap: 14px; }
+.agent-target { display: flex; gap: 8px; }
+.agent-target input { flex: 1; }
+.link-health { display: flex; flex-direction: column; gap: 10px; }
+.link-banner { border: 1px solid; border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.84rem; font-weight: 500; }
+
+.hop-ladder { display: flex; flex-direction: column; gap: 5px; }
+.hop-row { display: flex; align-items: center; gap: 12px; background: var(--surface-2); border-left: 3px solid var(--signal); border-radius: 4px; padding: 7px 12px; }
+.hop-no { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-faint); width: 20px; }
+.hop-host { flex: 1; font-family: var(--font-mono); font-size: 0.8rem; }
+.hop-ms { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-dim); }
